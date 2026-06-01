@@ -1,0 +1,404 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Archivo+Narrow:wght@400;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#4c4546",
+                    "inverse-surface": "#313030",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#000000",
+                    "outline-variant": "#cfc4c5",
+                    "tertiary-container": "#1a1e00",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "primary-container": "#1b1b1b",
+                    "on-tertiary-fixed": "#1a1e00",
+                    "surface-tint": "#5e5e5e",
+                    "surface": "#fcf9f8",
+                    "surface-container": "#f0edec",
+                    "on-background": "#1c1b1b",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#d7ef00",
+                    "surface-variant": "#e5e2e1",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#000000",
+                    "surface-container-high": "#ebe7e7",
+                    "on-secondary-fixed-variant": "#454747",
+                    "on-surface": "#1c1b1b",
+                    "on-secondary-container": "#616363",
+                    "on-primary-container": "#848484",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#e2e2e2",
+                    "outline": "#7e7576",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "inverse-primary": "#c6c6c6",
+                    "on-tertiary-container": "#7d8c00",
+                    "on-tertiary-fixed-variant": "#434b00",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-container-low": "#f6f3f2",
+                    "secondary-container": "#dfe0e0",
+                    "tertiary-fixed-dim": "#bcd200",
+                    "secondary": "#5d5f5f",
+                    "on-primary-fixed": "#1b1b1b",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fcf9f8",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-bright": "#fcf9f8",
+                    "on-primary-fixed-variant": "#474747"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "16px",
+                    "stack-md": "40px",
+                    "gutter": "24px",
+                    "edge-margin-mobile": "20px",
+                    "stack-xl": "120px",
+                    "container-max": "1440px",
+                    "stack-lg": "80px",
+                    "edge-margin-tablet": "40px",
+                    "edge-margin-desktop": "80px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Bebas Neue"],
+                    "headline-md": ["Bebas Neue"],
+                    "label-caps": ["Archivo Narrow"],
+                    "display-lg-mobile": ["Bebas Neue"],
+                    "headline-xl": ["Bebas Neue"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Bebas Neue"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["48px", {"lineHeight": "48px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "label-caps": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["64px", {"lineHeight": "60px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "headline-xl": ["80px", {"lineHeight": "76px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-blur {
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+        .size-btn-active {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full h-20 bg-surface/90 dark:bg-background/90 backdrop-blur-xl z-50 border-b-0">
+<nav class="flex justify-between items-center h-20 px-edge-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md tracking-tighter text-primary dark:text-on-background cursor-pointer">
+                <a href="index.html">NIKE</a></div>
+<div class="hidden md:flex gap-gutter">
+<a class="font-label-caps text-label-caps text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors duration-300" href="index.html">HOME</a>
+<a class="font-label-caps text-label-caps text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors duration-300" href="index.html#products">MEN</a>
+<a class="font-label-caps text-label-caps text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors duration-300" href="index.html#products">WOMEN</a>
+<a class="font-label-caps text-label-caps text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors duration-300" href="index.html#products">KIDS</a>
+<a class="font-label-caps text-label-caps text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors duration-300" href="index.html#community">COMMUNITY</a>
+</div>
+<div class="flex items-center gap-gutter">
+<button class="scale-100 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary dark:text-on-background">search</span>
+</button>
+<a href="cart.html" class="scale-100 active:scale-95 transition-transform relative">
+<span class="material-symbols-outlined text-primary dark:text-on-background">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-tertiary-fixed text-[10px] font-bold px-1 rounded-full">0</span>
+</button>
+<button class="md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center overflow-hidden px-edge-margin-desktop">
+<div class="max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<!-- Content Left -->
+<div class="relative z-10 order-2 md:order-1">
+<div class="inline-block bg-primary text-on-primary px-3 py-1 font-label-caps text-[12px] mb-stack-sm">ELITE RACING</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg uppercase leading-none mb-4">
+                        VAPORFLY 3<br>
+<span class="text-tertiary-fixed-dim">ELECTRIC VOLT</span>
+</h1>
+<p class="font-body-lg text-body-lg max-w-lg mb-stack-md text-on-surface-variant">
+                        Engineered for the fastest. The Nike Vaporfly 3 is built for the seekers, the racers, the marathoners who can't resist the thrill of the chase.
+                    </p>
+<div class="flex items-baseline gap-4 mb-stack-md">
+<span class="font-headline-lg text-headline-lg">$260.00</span>
+<span class="font-label-caps text-on-surface-variant line-through">MSRP $285.00</span>
+</div>
+</div>
+<!-- 3D Render Floating Right -->
+<div class="relative order-1 md:order-2 flex justify-center items-center">
+<div class="absolute w-[120%] h-[120%] bg-[radial-gradient(circle,_#e2e2e2_0%,_transparent_70%)] opacity-40"></div>
+<img alt="Nike Vaporfly 3 Electric Volt" class="w-full h-auto z-10 animate-float drop-shadow-[0_50px_50px_rgba(0,0,0,0.15)]" src="https://lh3.googleusercontent.com/aida/ADBb0uh5_8KA88k2ktsTPlyDAARw4upquUz-FNtRxmdOV1ZhD_yhx7eHqw262MpAFm02Cxd3TbhsggMstPLKYkmYYKW-5KsM47jO7yPw09PKWZYTDt2HgZlf02-zUL-XG0UTGbj0kvSt5r52_8Jz0Mg2K2axLrtNI-7OXFm09QqojneEfyBx2PQvC7_O-yr2AU5wV8sw-JOSs41M_2xFyz9UF-p9BpbOCrshyz_B24Gb5Ny1Es5xNYG1nYXy-RE">
+<!-- Technical Callouts -->
+<div class="absolute top-1/4 right-0 z-20 hidden lg:block">
+<div class="kinetic-blur border border-white/20 p-4 shadow-xl">
+<span class="font-label-caps text-primary block">UPPER</span>
+<span class="font-body-md text-on-surface-variant">Flyknit Integration</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Interaction Area -->
+<section class="py-stack-xl px-edge-margin-desktop bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Size Selection -->
+<div class="md:col-span-5">
+<div class="mb-stack-md">
+<h2 class="font-label-caps text-label-caps mb-gutter uppercase">Select Size (US Men's)</h2>
+<div class="grid grid-cols-4 gap-2" id="size-grid">
+<button class="border-2 border-primary p-4 font-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300">7</button>
+<button class="border-2 border-primary p-4 font-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300">7.5</button>
+<button class="border-2 border-primary p-4 font-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300">8</button>
+<button class="border-2 border-primary p-4 font-label-caps transition-all duration-300 hover:bg-primary hover:text-on-primary">8.5</button>
+<button class="border-2 border-primary p-4 font-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300">9</button>
+<button class="border-2 border-primary p-4 font-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300">9.5</button>
+<button class="border-2 border-primary p-4 font-label-caps transition-all duration-300 hover:bg-primary hover:text-on-primary">10</button>
+<button class="border-2 border-primary p-4 font-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300">10.5</button>
+<button class="border-2 border-primary p-4 font-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300">11</button>
+<button class="border-2 border-primary p-4 font-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300">11.5</button>
+<button class="border-2 border-primary p-4 font-label-caps transition-all duration-300 bg-primary text-on-primary">12</button>
+<button class="border-2 border-primary p-4 font-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300">13</button>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-6 font-headline-md hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-colors duration-300 mb-gutter">
+                        ADD TO BAG
+                    </button>
+<button class="w-full border-2 border-primary py-6 font-headline-md hover:bg-surface-container transition-colors duration-300">
+                        FAVORITE <span class="material-symbols-outlined align-middle ml-2">favorite</span>
+</button>
+</div>
+<!-- Details & Specs -->
+<div class="md:col-span-6 md:col-start-7">
+<div class="space-y-stack-md">
+<div>
+<h3 class="font-headline-md text-headline-md mb-4 underline decoration-4 underline-offset-8">THE INNOVATION</h3>
+<p class="font-body-lg text-on-surface-variant">
+                                From your first 5K to your next marathon, the <strong class="text-primary">Nike Vaporfly 3</strong> gives you the race-day speed you need to chase down any distance. We reworked the leader of the super-shoe pack and tuned the engine underneath to help you chase personal bests from 10Ks to marathons.
+                            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="p-6 bg-surface-container border-l-4 border-tertiary-fixed-dim">
+<h4 class="font-label-caps text-label-caps mb-2">ZOOMX FOAM</h4>
+<p class="font-body-md text-on-surface-variant">Nike’s most resilient foam, delivering even more energy return than before.</p>
+</div>
+<div class="p-6 bg-surface-container border-l-4 border-primary">
+<h4 class="font-label-caps text-label-caps mb-2">CARBON FLYPLATE</h4>
+<p class="font-body-md text-on-surface-variant">Full-length carbon fiber plate provides a stiff, propulsive feel.</p>
+</div>
+</div>
+<div>
+<h3 class="font-label-caps text-label-caps mb-4 border-b-2 border-outline-variant pb-2">TECHNICAL SPECS</h3>
+<ul class="space-y-4 font-body-md">
+<li class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-secondary">Weight</span>
+<span class="font-bold">6.5 oz (Men's size 9)</span>
+</li>
+<li class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-secondary">Offset / Drop</span>
+<span class="font-bold">8 mm</span>
+</li>
+<li class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-secondary">Plate Type</span>
+<span class="font-bold">Full-length Carbon Fiber</span>
+</li>
+<li class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-secondary">Upper Material</span>
+<span class="font-bold">Flyknit</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Experience Section -->
+<section class="bg-primary text-on-primary py-stack-xl overflow-hidden">
+<div class="max-w-container-max mx-auto px-edge-margin-desktop flex flex-col md:flex-row items-center gap-stack-lg">
+<div class="w-full md:w-1/2">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg uppercase leading-[0.9]">PRECISION METERED SPEED</h2>
+</div>
+<div class="w-full md:w-1/2 relative h-96">
+<div class="absolute inset-0 bg-neutral-900 border border-white/10 overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-30 flex items-center justify-center pointer-events-none">
+<div class="text-[300px] font-headline-xl text-white/5 whitespace-nowrap">KINETIC KINETIC KINETIC</div>
+</div>
+<img class="absolute inset-0 w-full h-full object-cover grayscale brightness-50" data-alt="Close up high-resolution macro shot of the ZoomX foam texture and carbon fiber weave on a performance running shoe. The lighting is cinematic with high contrast, deep shadows, and subtle reflections, showcasing the industrial and technical nature of the materials in a minimalist studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMfyHxEscHNG38ly3ww2FOmcKx8BrgHrA3uK6ER-SzweYmEdaNn08zSZjB7e5hluxWliLz4GCYJlEZP1cyOZIKDXK1UL4E3uxS8OY-9AfvVbwS9NCRfy6tjUwRt5JgnMJVCEVs7pDZLZNSFOQ7KIiBCNUrvnVBxHHT5lpcc7NGcKSgCdTJsmHloMitVw3J_dPVc9zK1575UAJ4uwFdvVfzJ6XEHuFzT2LNyb2eZT9-ngH0oqHKfPRkUBFkKgL_XVcTYOf9evMM9fY">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-tertiary-fixed">play_circle</span>
+</div>
+</div>
+<div class="mt-4 font-label-caps text-on-primary/60 tracking-widest text-center">WATCH: THE MAKING OF VAPORFLY 3</div>
+</div>
+</div>
+</section>
+<!-- Related Products -->
+<section class="py-stack-xl px-edge-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-stack-md border-b-4 border-primary pb-4">
+<h2 class="font-headline-lg text-headline-lg">YOU MIGHT ALSO LIKE</h2>
+<a class="font-label-caps text-primary hover:underline transition-all" href="#">VIEW ALL RUNNING</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Product 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square bg-surface-container overflow-hidden mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A side view of the Nike Alphafly 3 in an ultra-clean white and citrus colorway. The shoe is positioned in the center of a minimal grey studio with soft diffused lighting and sharp contact shadows, emphasizing its futuristic silhouette and thick ZoomX midsole." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4JlPqU4dQSBhtNRFJDde8pyIAoTReBcUbtRp2mAWkCmJnaEgvavrlnPloJzyVeZc3ntV4Wu06rjZZ5bcyA1O5Y2QPTSWLVzEkI7eixWI7W657yTRs5jtg6asw-RxkrqGsJIHuVW0cjW5W3sqhrlOb4ks9J1I88NHVAjkfOQLS8_YSU53XYG-1VizY4VFZwdQn1JM75E1kCTpl2AZzhgqrgPFVRmjXkiW82sAH4vbN2EVWO9t3wSiUJ9JtgRP_eVA8haqvacDdKQg">
+<div class="absolute top-4 left-4 bg-primary text-on-primary px-2 py-1 font-label-caps text-[10px]">NEW</div>
+</div>
+<h4 class="font-headline-md text-[24px] uppercase group-hover:text-tertiary-fixed-dim transition-colors">Alphafly 3</h4>
+<p class="font-body-md text-on-surface-variant">Men's Road Racing Shoes</p>
+<p class="font-label-caps text-primary mt-2">$285.00</p>
+</div>
+<!-- Product 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square bg-surface-container overflow-hidden mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Nike Pegasus 41 in a sleek black and metallic silver colorway. The shoe is captured in a dynamic, slightly angled front view against a stark white background with premium editorial lighting that highlights the mesh texture and sleek sole unit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsVnMZDrFmJ-PzBNuK1PRRHN_OH4lur57f0dnFmmuKbuwEFp-D3Gl_ul5xHsEUWM8jqQ1l1u7vXdq02lO68LQuRpDJ3k4IihHOc7Dx718VIEeBlaU6fDau5X3Tzzks7hz_ChXFHh3S8jlF0DPQQwXDRmd7vZZJQ5CRaVs0c8t-7-oL9B7H3tFZ3K8y4TdGGIVT3jAnYquIH7W_9-mrlf51dyBEU-E9sBiluJwr5grei1YdcaezzzeeCizdXAx_E9m8-aKCW0kfS5o">
+</div>
+<h4 class="font-headline-md text-[24px] uppercase group-hover:text-tertiary-fixed-dim transition-colors">Pegasus 41</h4>
+<p class="font-body-md text-on-surface-variant">Men's Road Running Shoes</p>
+<p class="font-label-caps text-primary mt-2">$140.00</p>
+</div>
+<!-- Product 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square bg-surface-container overflow-hidden mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Nike Invincible 3 in a vibrant electric volt and dark grey colorway. The product is presented as an elite gallery piece on a minimal podium in a bright studio, focusing on the maximalist cushioning and structural Flyknit upper with sharp professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3reLswIJ7q2ci88IEalhpzf00kOs-DJeT4lb202oyD2R0syN7lL2-y8DgH6F3_JwOWljLSmLo2SAnnwFQDqYA04HyWNn73INEzZK6p5Lo-WhPMdfioFAAoW81aRGzc1lodQ6jYS1smn6bL9Kt6iD8ClMDKuHUjZSbB01dNcNbYrmlqpll7yauC_fE4SLM_NxuXozBLUGZZY72Kp2aWITxhL8oRKr_suEgdKu8fObUzH_lb9Wr89EFGHmXPSw1rbV-0l65hantQ_o">
+</div>
+<h4 class="font-headline-md text-[24px] uppercase group-hover:text-tertiary-fixed-dim transition-colors">Invincible 3</h4>
+<p class="font-body-md text-on-surface-variant">Men's Road Running Shoes</p>
+<p class="font-label-caps text-primary mt-2">$180.00</p>
+</div>
+<!-- Product 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-square bg-surface-container overflow-hidden mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Nike Vomero 17 in a clean, high-contrast black and white aesthetic. The shoe is shot from a low angle to give it a heroic presence, set in a bright, modern studio space with soft shadows and a premium luxury brand feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbeZgfi_xE24R6ACAbb56C5ZfGH0Lo8po5UIV64-h_-fwf7UrFr753Si5sX1pXdcTR7l25lFsXc_8RK8LDEoRBNHKJ4u5u01aAuAlMcxCC2iDGoJ8INIoDU3X3DGGdKqMJE1_099dZCq0KX3kjhK6r3iX_7T0m4o06lVe-gqB-ng4mE699eErOOZLLwQWsCLtKg8DBxkNY4EAeZ1lwO1SCeVGEL_RDFynZrvcgsxRQPREogV39F3u5DjXfIQo5Xchj4ElT2SmiwJ4">
+</div>
+<h4 class="font-headline-md text-[24px] uppercase group-hover:text-tertiary-fixed-dim transition-colors">Vomero 17</h4>
+<p class="font-body-md text-on-surface-variant">Men's Road Running Shoes</p>
+<p class="font-label-caps text-primary mt-2">$160.00</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg bg-primary dark:bg-surface-container-highest mt-stack-xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-edge-margin-desktop max-w-container-max mx-auto text-on-primary dark:text-on-surface">
+<div class="md:col-span-1">
+<div class="font-headline-xl text-headline-xl mb-stack-md leading-none">NIKE</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:opacity-70 transition-opacity">public</span>
+<span class="material-symbols-outlined cursor-pointer hover:opacity-70 transition-opacity">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:opacity-70 transition-opacity">mail</span>
+</div>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps tracking-widest text-on-primary/50">RESOURCES</h5>
+<nav class="flex flex-col gap-2">
+<a class="font-label-caps text-on-primary hover:opacity-70 transition-opacity" href="#">FIND A STORE</a>
+<a class="font-label-caps text-on-primary hover:opacity-70 transition-opacity" href="#">BECOME A MEMBER</a>
+<a class="font-label-caps text-on-primary hover:opacity-70 transition-opacity" href="#">STUDENT DISCOUNTS</a>
+<a class="font-label-caps text-on-primary hover:opacity-70 transition-opacity" href="#">FEEDBACK</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps tracking-widest text-on-primary/50">GET HELP</h5>
+<nav class="flex flex-col gap-2 font-label-caps">
+<a class="hover:opacity-70 transition-opacity" href="#">Order Status</a>
+<a class="hover:opacity-70 transition-opacity" href="#">Shipping &amp; Delivery</a>
+<a class="hover:opacity-70 transition-opacity" href="#">Returns</a>
+<a class="hover:opacity-70 transition-opacity" href="#">Payment Options</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-caps text-label-caps tracking-widest text-on-primary/50">NEWSLETTER</h5>
+<p class="font-body-md text-on-primary/70">Join the elite for early access and performance insights.</p>
+<div class="relative">
+<input class="w-full bg-transparent border-b-2 border-on-primary/30 py-2 focus:border-on-primary outline-none text-on-primary font-label-caps" placeholder="EMAIL ADDRESS" type="email">
+<button class="absolute right-0 bottom-2">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-edge-margin-desktop mt-stack-lg flex flex-col md:flex-row justify-between items-center text-on-primary/50 font-label-caps text-[12px]">
+<div class="">© 2024 NIKE. ALL RIGHTS RESERVED.</div>
+<div class="flex gap-8 mt-4 md:mt-0">
+<a class="hover:text-on-primary" href="#">Privacy Policy</a>
+<a class="hover:text-on-primary" href="#">Terms of Sale</a>
+<a class="hover:text-on-primary" href="#">Terms of Use</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for Size Grid
+        const sizeButtons = document.querySelectorAll('#size-grid button');
+        sizeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                sizeButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary');
+                    b.classList.add('hover:bg-primary', 'hover:text-on-primary');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary');
+                btn.classList.remove('hover:bg-primary', 'hover:text-on-primary');
+            });
+        });
+
+        // Sticky Nav Blur on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-xl');
+            } else {
+                header.classList.remove('shadow-xl');
+            }
+        });
+    </script>
+
+
+</body></html>
